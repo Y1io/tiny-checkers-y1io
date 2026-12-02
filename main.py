@@ -3,8 +3,8 @@ from urllib.request import Request as Q,urlopen as U
 D=((1,1),(1,-1),(-1,1),(-1,-1))
 S=tuple(tuple((r+a)*4+(f+b)//2 if 0<=r+a<8 and 0<=f+b<8 else -1 for a,b in D)for r in range(8)for f in range(8)if(r+f)%2==0)
 J=tuple(tuple(S[S[q][e]][e] if S[q][e]>=0 else -1 for e in range(4))for q in range(32))
-M=(-1,8,4,8,0,0,0,-1,1,5,5,2,4,7,7,3,6,10,10,7,11,14,14,10,15,16,16,16,0,0,0,-1)
-Y=(-6,0,3,-3,0,6,3,-3,0,6,9,3,6,12,9,3,3,9,12,6,3,9,6,0,-3,3,6,0,-3,3,0,-6)
+M="/848000/155247736::7;>>:?@@@000/"
+Y="*03-063-06936<9339<63960-360-30*"
 N=0;L=0;T={};K=[[0,0] for _ in range(128)];H=[0]*2048
 class B(Exception):pass
 def u(s,q,g,o,t,a,z,out):
@@ -46,8 +46,8 @@ def V(b,w,k,s):
  for n,g in((b,1),(w,-1)):
   while n:
    l=n&-n;q=l.bit_length()-1;n^=l;z=q if g>0 else 31-q
-   if(k>>q)&1:a+=g*130;p+=g*Y[z]
-   else:a+=g*100;p+=g*M[z]
+   if(k>>q)&1:a+=g*130;p+=g*(ord(Y[z])-48)
+   else:a+=g*100;p+=g*(ord(M[z])-48)
  o=(b|w).bit_count();v=a+p+a*(24-o)//96
  return v if s==0 else-v
 def O(m,c,s,y,z):
@@ -64,11 +64,11 @@ def F(b,w,k,s,d,a,e,y,q):
  N+=1
  if L and(N&1023)==0 and N>L:raise B
  if q>=40:return 0
+ z=b|(w<<32)|(k<<64)|(s<<96)|(q<<97);t=T.get(z);q2=t[0] if t else -1
+ if t and t[1]>=d and(t[3]==0 or(t[3]==1 and t[2]>=e)or(t[3]==2 and t[2]<=a)):return t[2]
  m,c,p=G(b,w,k,s)
  if not m:return -100000+y
  if d<=0 and not p:return V(b,w,k,s)
- z=b|(w<<32)|(k<<64)|(s<<96)|(q<<97);t=T.get(z);q2=t[0] if t else -1
- if t and t[1]>=d and(t[3]==0 or(t[3]==1 and t[2]>=e)or(t[3]==2 and t[2]<=a)):return t[2]
  v=-100001;x=m[0];o=a
  for i in O(m,c,s,y,q2):
   g=m[i];b2,w2,k2=P(b,w,k,s,g,c[i]);r=-F(b2,w2,k2,s^1,d-1,-e,-o,y+1,0 if c[i] else q+1)
@@ -86,10 +86,10 @@ def R(b,w,k,s,C,q):
  global N,L
  m,c,_=G(b,w,k,s)
  if len(m)==1:return m[0],c[0]
- n=(b|w).bit_count();D=7+(n<=16)+(n<=10)
+ n=(b|w).bit_count();B0=7+(n<=16)+(n<=10);D=B0+1
  X,Y=m[0],c[0];O2=list(range(len(m)))
  for d in range(1,D+1):
-  N=0;L=0 if d==1 else C
+  N=0;L=0 if d==1 else(C if d<=B0 else 6000)
   try:
    z=[];a=-100001;e=100001
    for i in O2:
@@ -97,6 +97,7 @@ def R(b,w,k,s,C,q):
     if r>a:a=r
    z.sort(key=lambda t:-t[0]);O2=[i for _,i in z];X,Y=m[O2[0]],c[O2[0]]
    if z[0][0]>99800:break
+   if d>=B0 and N>2500:break
   except B:break
  return X,Y
 def W(t):
