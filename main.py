@@ -8,7 +8,7 @@ Y="*03-063-06936<9339<63960-360-30*"
 N=0;L=0;T={};K=[[0,0] for _ in range(128)];H=[0]*2048
 class B(Exception):pass
 def u(s,q,g,o,t,a,z,out):
- d=(0,1,2,3) if g else((0,1) if s==0 else(2,3));y=0
+ d=(0,1,2,3) if g else(0,1) if s==0 else(2,3);y=0
  for e in d:
   l=J[q][e]
   if l<0 or(o>>l)&1:continue
@@ -50,13 +50,13 @@ def V(b,w,k,s):
    else:a+=g*100;p+=g*(ord(M[z])-48)
  o=(b|w).bit_count();v=a+p+a*(24-o)//96
  return v if s==0 else-v
-def O(m,c,s,y,z):
+def O(m,c,s,y,z,k):
  d=[]
  for i,x in enumerate(m):
-  v=100000*(x==z)
-  if c[i]:v+=10000+c[i].bit_count()*100
-  if(x>>10)&1:v+=5000
-  elif not c[i]:v+=4000*(x in K[y])+H[s*1024+(x&1023)]
+  v=1e5*(x==z)
+  if c[i]:v+=1e4+c[i].bit_count()*100+(c[i]&k).bit_count()*200
+  if(x>>10)&1:v+=5e3
+  elif not c[i]:v+=4e3*(x in K[y])+H[s*1024+(x&1023)]
   d.append((-v,i))
  d.sort();return[i for _,i in d]
 def F(b,w,k,s,d,a,e,y,q):
@@ -70,7 +70,7 @@ def F(b,w,k,s,d,a,e,y,q):
  if not m:return -100000+y
  if d<=0 and not p:return V(b,w,k,s)
  v=-100001;x=m[0];o=a
- for i in O(m,c,s,y,q2):
+ for i in O(m,c,s,y,q2,k):
   g=m[i];b2,w2,k2=P(b,w,k,s,g,c[i]);r=-F(b2,w2,k2,s^1,d-1,-e,-o,y+1,0 if c[i] else q+1)
   if r>v:v=r;x=g
   if v>o:o=v
@@ -80,14 +80,14 @@ def F(b,w,k,s,d,a,e,y,q):
     H[s*1024+(g&1023)]+=d*d
    break
  if len(T)>400000:T.clear()
- T[z]=(x,d,v,2 if v<=a else(1 if v>=e else 0))
+ T[z]=(x,d,v,2 if v<=a else 1 if v>=e else 0)
  return v
 def R(b,w,k,s,C,q):
  global N,L
  m,c,_=G(b,w,k,s)
  if len(m)==1:return m[0],c[0]
  n=(b|w).bit_count();B0=7+(n<=16)+(n<=10);D=B0+1
- X,Y=m[0],c[0];O2=list(range(len(m)))
+ X,Y=m[0],c[0];O2=[*range(len(m))]
  for d in range(1,D+1):
   N=0;L=0 if d==1 else(C if d<=B0 else 6000)
   try:
