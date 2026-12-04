@@ -54,7 +54,7 @@ def O(m,c,s,y,z,k):
  d=[]
  for i,x in enumerate(m):
   v=1e5*(x==z)
-  if c[i]:v+=1e4+c[i].bit_count()*100+(c[i]&k).bit_count()*200
+  if c[i]:v+=1e4+c[i].bit_count()*100+(c[i]&k).bit_count()*400
   if(x>>10)&1:v+=5e3
   elif not c[i]:v+=4e3*(x in K[y])+H[s*1024+(x&1023)]
   d.append((-v,i))
